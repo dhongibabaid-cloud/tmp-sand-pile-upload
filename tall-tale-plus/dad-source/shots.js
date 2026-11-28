@@ -1,0 +1,98 @@
+// MILLIONAIRE STORY: Tall Tale+ story short (Emma voice for girl lines).
+import * as THREE from 'three';
+import { clamp, lerp, eo, eio, eob } from './core/lib.js';
+import { L, Wd } from './core/timing.js';
+import { camera } from './core/engine.js';
+import * as WD from './core/world.js';
+import * as PW from './core/pigwar.js';
+import * as RX from './core/rex.js';
+import * as GR from './core/gir.js';
+import * as GH from './core/gh.js';
+import * as RC from './core/rc.js';
+import * as DR from './core/dr.js';
+import * as DC from './core/decor.js';
+import { assertDistinct } from './core/cast.js';
+import { Toon } from './core/toon.js';
+import { bx, cy, sp } from './core/boston.js';
+import { mat } from './core/world.js';
+
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const mix = (a, b, k) => a.clone().lerp(b, k);
+const blink = (t, off = 0) => (((t + off) % 3.3) < 0.12 ? 1 : 0);
+const person = (l, o) => new Toon({ ...l, extra: [...(l.extra || [])] }, o);
+const YOU = { body: '#E2663C', hat: 'cap', hatCol: '#222222', pattern: 'stripes', patCol: '#A8401F', extra: ['freckles'] };
+const DAD = { body: '#5A7A9A', hat: 'cap', hatCol: '#D8D0B8', pattern: 'check', patCol: '#3A5A7A', extra: ['mustache', 'glasses'] };
+const EX = { body: '#E8E8EE', hat: 'visor', hatCol: '#1E3A6A', pattern: 'stripes', patCol: '#B8BCC8', extra: ['glasses'] };
+const N1 = { body: '#E8C23A', hat: 'visor', hatCol: '#2E7A4A', pattern: 'plain', extra: [] };
+const N2 = { body: '#7A4A9A', hat: 'beanie', hatCol: '#E86A8A', pattern: 'check', patCol: '#5A3A7A', extra: ['mustache'] };
+assertDistinct([YOU, DAD, EX, N1, N2], 'dad cast');
+export function buildShots(E) {
+  const S = [], CUES = [], add = (o) => (S.push(o), o), cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
+  const cam = camera(36), LK = { bloom: 0.14, aperture: 0.0010, maxblur: 0.007 };
+  const vis = (o, v) => { (o.group || o).visible = v; };
+  const pop = (lt, t0, dur = 0.3) => eob(clamp((lt - t0) / dur));
+  const V = (x, y, z) => V3(x, y, z);
+  const W = WD.meadow(E, { sunset: false, fenceOn: false, treesOn: false, flowers: false });
+  W.sun.key.position.set(5, 11, 10); W.sun.key.target.position.set(0, 0, 0); Object.assign(W.sun.key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); W.sun.key.shadow.camera.updateProjectionMatrix();
+  const sc = W.scene; const worldKids = sc.children.filter((c) => !c.isLight && !(c.geometry && c.geometry.type === 'SphereGeometry' && c.geometry.parameters.radius > 100));
+  const ASP = new THREE.Group(); bx(40, 0.1, 24, mat({ color: '#565A62', roughness: 0.95 }), 0, -0.05, 0, ASP); [[2.2, -0.4, 3.4, 2.2], [5.6, -0.4, 3.4, 2.2]].forEach(() => {}); [[0.3, -0.1], [2.1, -0.1]].forEach(([x, z]) => { bx(0.1, 0.02, 2.4, mat({ color: '#F2F2F2' }), x, 0.02, z, ASP); }); bx(1.9, 0.02, 0.1, mat({ color: '#F2F2F2' }), 1.2, 0.02, -1.25, ASP); for (let i = 0; i < 9; i++) bx(0.9, 0.02, 0.14, mat({ color: '#E8C23A' }), -9 + i * 1.6, 0.02, 3.2, ASP); for (let i = 0; i < 5; i++) { const ar = bx(0.5, 0.02, 0.14, mat({ color: '#F2F2F2' }), -4 + i * 1.3, 0.02, 1.8, ASP); } bx(14, 0.3, 0.2, mat({ color: '#9AA0A8' }), 0, 0.15, -4.2, ASP);
+  const TCN = DR.tcenter(), FL = DR.flag(), BN = DR.bench(), TR = [DR.tree(1.2), DR.tree(1.0), DR.tree(1.4)], EXT = DR.extras(), GAR = DR.garage(), CAB = DR.cabin(), COW = DR.cow(0.9), GATE = DR.gate(), BAGS = DR.bags(), C5 = DR.cones(5), C1 = DR.cones(1), CS5 = DR.cones(5), PAP = DR.paper(), CAR = GH.car('#C0392B'), FRM = GH.frame(), CLIP = RC.clip('INSPECTION');
+  const OBJ = [EXT, ASP, TCN, FL, BN, ...TR, GAR, CAB, COW, GATE, BAGS, C5, C1, CS5, PAP, CAR, FRM, CLIP]; OBJ.forEach((o) => sc.add(o));
+  const mk = (t, c) => WD.signBoard(t, { w: Math.max(1.6, t.length * 0.2), h: 0.55, bg: c[0], fg: c[1] });
+  const BD = {}; const bdc = (k, t, bg) => { BD[k] = mk(t, [bg, '#FFFFFF']); sc.add(BD[k]); };
+  const B = [['dad', 'MY DAD: 52, NEVER DRIVEN', '#2E3A7A'], ['lic', 'TODAY: MY LICENSE', '#2E6A4A'], ['sure', 'HE WAS SO SURE', '#7A4A9A'], ['t1', 'TEST 1: ONE CONE', '#F28C28'], ['t2', 'TEST 2: FIVE CONES', '#B5372E'], ['t3', 'TEST 3: THE CLIPBOARD', '#2A2A33'], ['laugh', 'EVERYONE LAUGHED', '#7A4A9A'], ['night', 'THAT NIGHT', '#2E3A7A'], ['prac', 'ALONE, PRACTICING', '#2A2A33'], ['prom', 'I PROMISED YOUR MOTHER', '#8A3A5A'], ['coll', '...TO DRIVE YOU TO COLLEGE', '#2E3A7A'], ['t4', 'TEST 4', '#2E6A4A'], ['perf', 'PARKED PERFECTLY', '#2E6A4A'], ['pass', 'PASSED!', '#B5372E'], ['morn', 'NEXT MORNING: COLLEGE', '#2E6A9A'], ['stall', 'STALLED TWICE', '#F28C28'], ['proud', 'NEVER BEEN PROUDER', '#C2477A'], ['cow', 'THEN HE HONKED AT A COW', '#2A2A33']];
+  B.forEach(([k, t, c]) => bdc(k, t, c));
+  const boards = Object.values(BD);
+  const you = person(YOU), dad = person(DAD), ex = person(EX), n1 = person(N1), n2 = person(N2);
+  const SP = [you, dad, ex, n1, n2]; SP.forEach((p) => sc.add(p.group));
+  const hemi = W.sun.group.children.find((c) => c.isHemisphereLight); const H0 = hemi.intensity, S0 = W.sun.key.intensity;
+  const light = (k) => { hemi.intensity = k <= 1 ? lerp(H0, 0.5, k) : lerp(0.5, 0.1, Math.min(1, k - 1)); const dk = k > 1; k = Math.min(k, 1); hemi.color.set(k > 0.4 ? '#9AA8FF' : '#FFE9D2'); hemi.groundColor.set(k > 0.4 ? '#2A2A4A' : '#5A3A2A'); W.sun.key.intensity = lerp(S0, 0.3, k); W.sun.key.color.set(k > 0.4 ? '#8A9AFF' : '#FFFFFF'); if (dk) W.sun.key.intensity = 0.08; sc.environmentIntensity = dk ? 0.07 : lerp(0.25, 0.1, k); };
+  const resetAll = () => { [...SP, ...OBJ, ...boards].forEach((o) => vis(o, false)); worldKids.forEach((g) => (g.visible = false)); W.sun.group.visible = true; };
+  const idle = (p, x, y, z, t, i, o = {}) => { vis(p, true); p.at(x, y, z).set({ mood: 'neutral', armL: [10, 0], armR: [10, 0], blink: blink(t, i * 0.5), ...o }); };
+  const shoot = (people, from, to, at, k, fov) => {
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    cam.position.copy(mix(from, to, k)); cam.lookAt(at); cam.updateMatrixWorld(true);
+    boards.forEach((b) => { if (!b.visible) return; const dist = cam.position.distanceTo(b.position), hh = dist * Math.tan(cam.fov * Math.PI / 360), hw = hh * 0.5625, wd = b.geometry.parameters.width, sMax = (1.7 * hw * 0.88) / wd; if (b.scale.x > sMax) b.scale.setScalar(sMax);
+      const n = b.position.clone().project(cam), hn = (wd * b.scale.x / 2) / hw; const ov = Math.abs(n.x) + hn - 0.92; if (ov > 0) b.position.x -= Math.sign(n.x || 1) * ov * hw; if (n.y > 0.72) b.position.y -= (n.y - 0.72) * hh; });
+    people.forEach((p) => p.face(cam)); E.render(sc, cam, { ...LK, focus: cam.position.distanceTo(at) });
+  };
+  const board = (key, on, x, y, z, s, lt, t0) => { const b = BD[key]; vis(b, on); b.position.set(x, y, z); b.scale.setScalar(Math.max(0.01, s * pop(lt, t0))); };
+  const shot = (id, st_, en, key, bp, setup, cm, sfx = []) => {
+    add({ id, at: st_, note: id, draw: (lt, d, t, blit) => { resetAll(); const k = eio(clamp(lt / d)); const ppl = setup(lt, d, t, k) || []; board(key, true, bp[0], bp[1], bp[2], bp[3] || 0.95, lt, 0.12); shoot(ppl, V(...cm[0]), V(...cm[1]), V(...cm[2]), k, cm[3]); blit(); } });
+    sfx.forEach(([dt, n, g]) => cue(st_ + dt, n, { gain: g ?? 0.5 }));
+  };
+  const ext = () => worldKids.forEach((g) => (g.visible = true));
+  const sit = (p, x, y, z, t, o = {}) => { vis(p, true); p.at(x, y, z).set({ mood: 'happy', armL: [10, 0], armR: [10, 0], legs: 'sit', blink: blink(t, x), ...o }); };
+  const stand = (p, x, t, i, o = {}) => idle(p, x, 0.4, 0, t, i, o);
+  const put = (o, x, y, z, ry = 0, rz = 0) => { vis(o, true); o.position.set(x, y, z); o.rotation.set(0, ry, rz); };
+  const KC2 = (x, y, z, ty = 1.5, fov = 44) => [[x, y, z], [x, y - 0.1, z - 0.9], [x, ty, 0], fov];
+  let RT = 0;
+  const TS = (k = 0.05) => { light(k); ext(); put(ASP, 0, 0.03, 0); put(EXT, 0, 0, 0); put(TCN, 0, 0, -5.0); TCN.scale.setScalar(0.55); put(FL, 4.6, 0, -3.4); put(BN, -2.6, 0, -2.6); put(TR[0], -5.2, 0, -3.8); put(TR[1], 6.4, 0, -4.2); put(TR[2], -8, 0, -5); FL.wave(RT); };
+  const GR2 = (k = 0.55) => { light(k); put(GAR, 0, 0, 0); GAR.bulb.position.x = Math.sin(RT * 2) * 0.12; };
+  const car = (x, z = 0, ry = 0, s = 0.6) => { put(CAR, x, 0, z, ry); CAR.scale.setScalar(s); };
+  const cabin = (x = 0, z = -0.3) => { put(CAB, x, 0, z, 0); CAB.wheel.rotation.z = Math.sin(RT * 2.5) * 0.3; };
+  const puff = (x, y, z, t, n = 4) => { for (let i = 0; i < n; i++) { const u = (t * 1.2 + i / n) % 1; const sm = sp(0.1 + u * 0.3, new THREE.MeshStandardMaterial({ color: '#C8C8CC', roughness: 1, transparent: true, opacity: 0.8 * (1 - u) }), x + (i - 1.5) * 0.15, y + u * 1.1, z + 0.1, sc); sm.userData.tmp = 1; PUFFS.push(sm); } };
+  const PUFFS = [];
+  const clr = () => { while (PUFFS.length) { const m = PUFFS.pop(); sc.remove(m); m.geometry.dispose(); m.material.dispose(); } };
+  shot('D01', 0, 2.9, 'dad', [0, 4.6, 0], (lt, d, t) => { RT = t; clr(); TS(0.05); cabin(0, -0.3); sit(dad, -0.45, 0.62, -0.4, t, { mood: 'worried', armL: [70, 0], armR: [70, 0] }); return [dad]; }, KC2(0, 2.0, 5.6, 1.4, 46), [[0.2, 'whoosh', 0.3], [1.4, 'boing', 0.3]]);
+  shot('D02', 2.9, 4.5, 'lic', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); TS(); stand(dad, -0.5, t, 2, { mood: 'proud', armL: [160, 0], armR: [10, 0], talk: 1 }); stand(you, 0.8, t, 1, { mood: 'worried', armL: [10, 0] }); return [dad, you]; }, KC2(0, 1.9, 6.0, 1.4, 44), [[0.2, 'pop', 0.3]]);
+  shot('D03', 4.5, 6.25, 'sure', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); TS(); stand(dad, -0.4, t, 2, { mood: 'smug', armL: [100, 0], armR: [100, 0] }); stand(you, 0.8, t, 1, { mood: 'tired', armL: [60, 0] }); return [dad, you]; }, KC2(0, 1.9, 5.6, 1.4, 42), [[0.3, 'tock', 0.4]]);
+  shot('D04', 6.25, 8.2, 't1', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); TS(); car(-2.4 + Math.min(1, lt / 0.75) * 1.9, 0, 0); put(C1, 0.5, 0, 0.1); C1.scale.setScalar(0.8); C1.fly(Math.max(0, (lt - 0.75) / 0.9)); stand(ex, 1.2, t, 3, { mood: 'worried', armL: [80, 0] }); return [ex]; }, KC2(0, 2.2, 7.4, 1.0, 46), [[0.4, 'zip_', 0.3], [1.35, 'thud', 0.45]]);
+  shot('D05', 8.2, 10.2, 't2', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); TS(); car(-2.4 + Math.min(1, lt / 0.8) * 2.0, 0, 0); put(C5, 0.7, 0, 0.1); C5.scale.setScalar(0.5); C5.fly(Math.max(0, (lt - 0.8) / 1.0)); stand(ex, 1.3, t, 3, { mood: 'shock', armL: [140, 0], armR: [140, 0] }); return [ex]; }, KC2(0, 2.2, 7.6, 1.0, 46), [[0.4, 'zip_', 0.3], [1.5, 'boom', 0.35]]);
+  shot('D06', 10.2, 12.6, 't3', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); TS(); car(-1.5 + Math.min(1, lt / 0.9) * 1.1, 0, 0); stand(ex, 1.0, t, 3, { mood: 'shock', armL: [150, 0], armR: [150, 0] }); const u = Math.max(0, (lt - 0.9) / 1.2); put(CLIP, 1.0 - u * 1.5, 1.8 + Math.sin(u * Math.PI) * 1.6, 0.6, 0, u * 9); CLIP.scale.setScalar(1.0); return [ex]; }, KC2(0, 2.0, 6.0, 1.4, 46), [[0.7, 'thud', 0.4], [1.2, 'whoosh', 0.3], [1.9, 'trombone', 0.35]]);
+  shot('D07', 12.6, 14.1, 'laugh', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); TS(); stand(n1, -1.2, t, 2, { mood: 'laugh', armL: [120, 0], bob: Math.abs(Math.sin(t * 9)) * 4 }); stand(n2, -0.4, t, 3, { mood: 'laugh', armR: [100, 0] }); stand(you, 0.4, t, 1, { mood: 'laugh', armL: [100, 0] }); stand(dad, 1.2, t, 4, { mood: 'sad', armL: [5, 0], armR: [5, 0] }); return [n1, n2, you, dad]; }, KC2(0, 2.0, 7.0, 1.3, 46), [[0.2, 'cheer', 0.3]]);
+  shot('D08', 14.1, 16.0, 'night', [0, 4.6, 0], (lt, d, t) => { RT = t; clr(); GR2(0.55); cabin(0, -0.3); sit(dad, -0.45, 0.62, -0.4, t, { mood: 'tired', armL: [70, 0], armR: [70, 0] }); return [dad]; }, KC2(0, 2.0, 6.8, 1.3, 46), [[0.3, 'switch', 0.35]]);
+  shot('D09', 16.0, 17.9, 'prac', [0, 4.2, 0], (lt, d, t) => { RT = t; clr(); GR2(0.55); cabin(0, -0.3); sit(dad, -0.45, 0.62, -0.4, t, { mood: 'worried', armL: [75, 0], armR: [75, 0], bob: Math.sin(t * 5) * 2 }); return [dad]; }, KC2(-0.2, 1.9, 4.6, 1.5, 42), [[0.3, 'tock', 0.3], [1.0, 'creak', 0.3]]);
+  shot('D10', 17.9, 19.6, 'prom', [0, 4.2, 0], (lt, d, t) => { RT = t; clr(); GR2(0.55); cabin(0, -0.3); put(FRM, 0.6, 1.5, 0.45, 0); FRM.scale.setScalar(0.5); sit(dad, -0.45, 0.62, -0.4, t, { mood: 'sad', armL: [70, 0], armR: [70, 0], talk: 1 }); return [dad]; }, KC2(0, 1.9, 4.2, 1.5, 42), [[0.3, 'heartbeat', 0.4]]);
+  shot('D11', 19.6, 21.5, 'coll', [0, 4.0, 0], (lt, d, t) => { RT = t; clr(); GR2(0.55); put(FRM, 0, 1.6, 0.8, 0); FRM.scale.setScalar(1.8); return []; }, [[0, 1.7, 5.0], [0, 1.7, 4.2], [0, 1.6, 0], 42], [[0.2, 'heartbeat', 0.4]]);
+  shot('D12', 21.5, 23.1, 't4', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); TS(); car(1.2, 2.4 - Math.min(1, lt / 1.4) * 2.6, Math.PI * 0.5, 0.6); stand(ex, -0.6, t, 3, { mood: 'neutral', armL: [70, 0] }); stand(dad, -1.2, t, 2, { mood: 'worried', armL: [20, 0] }); return [ex, dad]; }, KC2(0.4, 2.2, 7.4, 1.0, 46), [[0.3, 'zip_', 0.3]]);
+  shot('D13', 23.1, 24.5, 'perf', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); TS(); car(1.2, -0.2, Math.PI * 0.5, 0.6); put(CS5, 1.2, 0, -1.5); CS5.scale.setScalar(0.5); stand(ex, -0.5, t, 3, { mood: 'happy', armL: [20, 0] }); stand(dad, -1.2, t, 2, { mood: 'laugh', armL: [160, 0], armR: [160, 0], bob: Math.abs(Math.sin(t * 8)) * 4 }); return [ex, dad]; }, KC2(0.4, 2.2, 7.4, 1.0, 46), [[0.2, 'cheer', 0.4]]);
+  shot('D14', 24.5, 25.8, 'pass', [0, 4.2, 0], (lt, d, t) => { RT = t; clr(); TS(); put(PAP, 0, 1.7, 0.8, 0); PAP.scale.setScalar(1.6); PAP.stamp(Math.max(0, (lt - 0.35) / 0.4)); return []; }, [[0, 1.8, 5.0], [0, 1.8, 4.2], [0, 1.7, 0], 42], [[0.45, 'stamp', 0.5]]);
+  shot('D15', 25.8, 27.4, 'morn', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); light(0.0); ext(); put(GATE, 0, 0, -3.4); GATE.scale.setScalar(0.6); put(BAGS, 1.6, 0, 0.8); car(-2.2 + Math.min(1, lt / 1.1) * 2.0, 0.2, 0, 0.6); stand(you, 1.0, t, 1, { mood: 'happy', armL: [150, 0] }); return [you]; }, KC2(0, 2.2, 8.0, 1.4, 46), [[0.2, 'whoosh', 0.3], [1.2, 'tock', 0.3]]);
+  shot('D16', 27.4, 29.0, 'stall', [0, 4.4, 0], (lt, d, t) => { RT = t; clr(); light(0.0); ext(); put(GATE, 0, 0, -3.4); GATE.scale.setScalar(0.6); car(0.0 + Math.sin(lt * 26) * 0.07 * (lt < 1.1 ? 1 : 0), 0.2, 0, 0.6); puff(-1.7, 0.5, 0.2, t, 5); stand(you, 1.5, t, 1, { mood: 'shock', armL: [150, 0] }); return [you]; }, KC2(0, 2.2, 7.8, 1.2, 46), [[0.1, 'bruh', 0.4], [0.9, 'bruh', 0.4]]);
+  shot('D17', 29.0, 30.4, 'proud', [0, 4.2, 0], (lt, d, t) => { RT = t; clr(); light(0.0); ext(); put(GATE, 0, 0, -3.4); GATE.scale.setScalar(0.6); stand(dad, 0.45, t, 2, { mood: 'laugh', armL: [100, 0], armR: [100, 0] }); stand(you, -0.45, t, 1, { mood: 'sad', armL: [100, 0], armR: [100, 0] }); return [dad, you]; }, KC2(0, 1.9, 5.4, 1.5, 42), [[0.2, 'heartbeat', 0.35]]);
+  shot('D18', 30.4, 32.6, 'cow', [0, 4.6, 0], (lt, d, t) => { RT = t; clr(); TS(0.0); put(COW, 0.5, 0, 0.9, 0.2); COW.anim(t, { nod: 0.1 }); cabin(-0.3, -1.2); sit(dad, -0.75, 0.62, -1.3, t, { mood: 'angry', armL: [150 + Math.sin(t * 20) * 10, 0], armR: [70, 0] }); return [dad]; }, KC2(0, 2.0, 7.4, 1.3, 46), [[0.3, 'alarm', 0.25], [0.9, 'alarm', 0.25], [1.6, 'badumtss', 0.5]]);
+
+  S.sort((a, b) => a.at - b.at);
+  return { shots: S, cues: CUES };
+}

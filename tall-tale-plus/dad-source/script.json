@@ -1,0 +1,17 @@
+{
+ "title": "My Dad Took His Driving Test at 52 #shorts",
+ "voice": "am_fenrir", "speed": 1.1, "lead": 0.25, "outro": 0.5, "gap": 0.18, "music": "bounce",
+ "lines": [
+  {"text": "My dad was fifty-two and had never driven a car."},
+  {"text": "Beta, today I am getting my license.", "voice": "bm_george", "speed": 0.95},
+  {"text": "First test, he hit a cone. Second test, he hit five cones. Third test, he hit the examiner's clipboard."},
+  {"text": "Everyone laughed. Even me."},
+  {"text": "That night, I found him alone in the garage, sitting in the car, practicing."},
+  {"text": "I promised your mother I would drive you to college.", "voice": "bm_george", "speed": 0.9},
+  {"text": "Fourth test. He parked perfectly. The examiner smiled, and stamped PASSED."},
+  {"text": "The next morning, he drove me to college. He stalled twice."},
+  {"text": "But I have never been prouder."},
+  {"text": "Then he honked at a cow."}
+ ],
+ "sources": ["Original fictional story written for this channel"]
+}
