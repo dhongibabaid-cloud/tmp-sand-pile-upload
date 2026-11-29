@@ -1,0 +1,52 @@
+{
+ "title": "A Penguin Moved Into Your Fridge #shorts",
+ "voice": "am_fenrir",
+ "speed": 1.12,
+ "lead": 0.25,
+ "outro": 0.5,
+ "gap": 0.16,
+ "music": "bounce",
+ "lines": [
+  {
+   "text": "A penguin just moved into your fridge."
+  },
+  {
+   "text": "It built an igloo out of ice cube trays."
+  },
+  {
+   "text": "Rent was one fish a day, paid in pickles."
+  },
+  {
+   "text": "It went fishing in the pickle jar, and caught one very sad pickle."
+  },
+  {
+   "text": "Then it invited fifty penguins over. The butter was the stage."
+  },
+  {
+   "text": "They danced the conga across the shelves, right through your leftovers."
+  },
+  {
+   "text": "Your milk became a slide. Your cheese became a disco ball."
+  },
+  {
+   "text": "At midnight, you opened the door for a snack."
+  },
+  {
+   "text": "Sorry, we are closed.",
+   "voice": "am_puck",
+   "speed": 1.05
+  },
+  {
+   "text": "Best roommate ever."
+  },
+  {
+   "text": "Your electric bill dropped by half."
+  },
+  {
+   "text": "But you still can't find the butter."
+  }
+ ],
+ "sources": [
+  "Original fictional what-if for this channel"
+ ]
+}

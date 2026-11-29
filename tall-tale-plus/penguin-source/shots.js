@@ -1,0 +1,93 @@
+// MILLIONAIRE STORY: Tall Tale+ story short (Emma voice for girl lines).
+import * as THREE from 'three';
+import { clamp, lerp, eo, eio, eob } from './core/lib.js';
+import { L, Wd } from './core/timing.js';
+import { camera } from './core/engine.js';
+import * as WD from './core/world.js';
+import * as PW from './core/pigwar.js';
+import * as RX from './core/rex.js';
+import * as GR from './core/gir.js';
+import * as GH from './core/gh.js';
+import * as RC from './core/rc.js';
+import * as DR from './core/dr.js';
+import * as PN from './core/pn.js';
+import * as DC from './core/decor.js';
+import { assertDistinct } from './core/cast.js';
+import { Toon } from './core/toon.js';
+import { bx, cy, sp } from './core/boston.js';
+import { mat } from './core/world.js';
+
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const mix = (a, b, k) => a.clone().lerp(b, k);
+const blink = (t, off = 0) => (((t + off) % 3.3) < 0.12 ? 1 : 0);
+const person = (l, o) => new Toon({ ...l, extra: [...(l.extra || [])] }, o);
+const YOU = { body: '#E2663C', hat: 'cap', hatCol: '#222222', pattern: 'stripes', patCol: '#A8401F', extra: ['freckles'] };
+assertDistinct([YOU], 'penguin cast');
+export function buildShots(E) {
+  const S = [], CUES = [], add = (o) => (S.push(o), o), cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
+  const cam = camera(36), LK = { bloom: 0.14, aperture: 0.0010, maxblur: 0.007 };
+  const vis = (o, v) => { (o.group || o).visible = v; };
+  const pop = (lt, t0, dur = 0.3) => eob(clamp((lt - t0) / dur));
+  const V = (x, y, z) => V3(x, y, z);
+  const W = WD.meadow(E, { sunset: false, fenceOn: false, treesOn: false, flowers: false });
+  W.sun.key.position.set(5, 11, 10); W.sun.key.target.position.set(0, 0, 0); Object.assign(W.sun.key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); W.sun.key.shadow.camera.updateProjectionMatrix();
+  const sc = W.scene; const worldKids = sc.children.filter((c) => !c.isLight && !(c.geometry && c.geometry.type === 'SphereGeometry' && c.geometry.parameters.radius > 100));
+  const KI = RX.kitchen();
+  const SET = new THREE.Group(); SET.scale.setScalar(0.85); SET.position.set(0, 0, -0.5);
+  const FRG = PN.fridge(), IGL = PN.igloo(), PJ = PN.pickle(), ROD = PN.rod(), SAD = PN.sadpickle(), DSC = PN.disco(), BUT = PN.butter(), SLD = PN.slide(), SNW = PN.snow(), CLS = PN.sign(), BIL = PN.bill(), DOR = PN.door();
+  const PC = [{ scarf: '#C0392B' }, { scarf: '#2E8AC8', hat: '#F2C230', ph: 1 }, { scarf: '#4AAA4A', hat: '#E8486A', ph: 2 }, { hat: '#2E8AC8', ph: 3 }, { scarf: '#F2C230', hat: '#8A3AB5', ph: 4 }, { scarf: '#E8486A', ph: 5 }, { scarf: '#8A3AB5', hat: '#4AAA4A', ph: 6 }];
+  const PG = PC.map((o, i) => PN.penguin(1 + (i ? -0.1 * (i % 2) : 0), o));
+  const KIDS = [FRG, IGL, PJ, ROD, SAD, DSC, BUT, SLD, SNW, CLS, BIL, ...PG]; KIDS.forEach((o) => SET.add(o)); DOR.position.set(2.7, 0, 0.2); SET.add(DOR); KIDS.push(DOR);
+  const OBJ = [KI, SET, ...KIDS]; sc.add(KI); sc.add(SET);
+  const mk = (t, c) => WD.signBoard(t, { w: Math.max(1.6, t.length * 0.2), h: 0.55, bg: c[0], fg: c[1] });
+  const BD = {}; const bdc = (k, t, bg) => { BD[k] = mk(t, [bg, '#FFFFFF']); sc.add(BD[k]); };
+  const B = [['pen', 'A PENGUIN IN YOUR FRIDGE', '#2E6A9A'], ['igl', 'IGLOO OF ICE CUBE TRAYS', '#2E8AC8'], ['rent', 'RENT: ONE FISH A DAY', '#B5372E'], ['fish', 'FISHING IN THE PICKLE JAR', '#2E6A4A'], ['sad', 'ONE VERY SAD PICKLE', '#2A2A33'], ['fifty', 'FIFTY PENGUINS INVITED', '#8A3AB5'], ['stage', 'THE BUTTER WAS THE STAGE', '#B87A00'], ['conga', 'THE CONGA LINE', '#C2477A'], ['left', 'THROUGH YOUR LEFTOVERS', '#B5372E'], ['milk', 'MILK = SLIDE', '#2E6AB5'], ['disco', 'CHEESE = DISCO BALL', '#8A3AB5'], ['mid', 'MIDNIGHT SNACK', '#2A2A33'], ['closed', 'SORRY, WE ARE CLOSED', '#B5372E'], ['room', 'BEST ROOMMATE EVER', '#2E6A4A'], ['bill', 'BILL DROPPED BY HALF', '#2E6A4A'], ['butter', "CAN'T FIND THE BUTTER", '#2A2A33']];
+  B.forEach(([k, t, c]) => bdc(k, t, c));
+  const boards = Object.values(BD);
+  const you = person(YOU);
+  const SP = [you]; SP.forEach((p) => sc.add(p.group));
+  const hemi = W.sun.group.children.find((c) => c.isHemisphereLight); const H0 = hemi.intensity, S0 = W.sun.key.intensity;
+  const light = (k) => { hemi.intensity = k <= 1 ? lerp(H0, 0.5, k) : lerp(0.5, 0.1, Math.min(1, k - 1)); const dk = k > 1; k = Math.min(k, 1); hemi.color.set(k > 0.4 ? '#9AA8FF' : '#FFE9D2'); hemi.groundColor.set(k > 0.4 ? '#2A2A4A' : '#5A3A2A'); W.sun.key.intensity = lerp(S0, 0.3, k); W.sun.key.color.set(k > 0.4 ? '#8A9AFF' : '#FFFFFF'); if (dk) W.sun.key.intensity = 0.08; sc.environmentIntensity = dk ? 0.07 : lerp(0.25, 0.1, k); };
+  const resetAll = () => { [...SP, ...OBJ, ...boards].forEach((o) => vis(o, false)); worldKids.forEach((g) => (g.visible = false)); W.sun.group.visible = true; };
+  const idle = (p, x, y, z, t, i, o = {}) => { vis(p, true); p.at(x, y, z).set({ mood: 'neutral', armL: [10, 0], armR: [10, 0], blink: blink(t, i * 0.5), ...o }); };
+  const shoot = (people, from, to, at, k, fov) => {
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    cam.position.copy(mix(from, to, k)); cam.lookAt(at); cam.updateMatrixWorld(true);
+    boards.forEach((b) => { if (!b.visible) return; const dist = cam.position.distanceTo(b.position), hh = dist * Math.tan(cam.fov * Math.PI / 360), hw = hh * 0.5625, wd = b.geometry.parameters.width, sMax = (1.7 * hw * 0.88) / wd; if (b.scale.x > sMax) b.scale.setScalar(sMax);
+      const n = b.position.clone().project(cam), hn = (wd * b.scale.x / 2) / hw; const ov = Math.abs(n.x) + hn - 0.92; if (ov > 0) b.position.x -= Math.sign(n.x || 1) * ov * hw; if (n.y > 0.72) b.position.y -= (n.y - 0.72) * hh; });
+    people.forEach((p) => p.face(cam)); E.render(sc, cam, { ...LK, focus: cam.position.distanceTo(at) });
+  };
+  const board = (key, on, x, y, z, s, lt, t0) => { const b = BD[key]; vis(b, on); b.position.set(x, y, z); b.scale.setScalar(Math.max(0.01, s * pop(lt, t0))); };
+  const shot = (id, st_, en, key, bp, setup, cm, sfx = []) => {
+    add({ id, at: st_, note: id, draw: (lt, d, t, blit) => { resetAll(); const k = eio(clamp(lt / d)); const ppl = setup(lt, d, t, k) || []; board(key, true, bp[0], bp[1], bp[2], bp[3] || 0.95, lt, 0.12); shoot(ppl, V(...cm[0]), V(...cm[1]), V(...cm[2]), k, cm[3]); blit(); } });
+    sfx.forEach(([dt, n, g]) => cue(st_ + dt, n, { gain: g ?? 0.5 }));
+  };
+  const ext = () => worldKids.forEach((g) => (g.visible = true));
+  const idleY = (p, x, y, z, t, i, o = {}) => idle(p, x, y, z, t, i, o);
+  const stand = (p, x, t, i, o = {}) => idle(p, x, 0.4, 0, t, i, o);
+  const put = (o, x, y, z, ry = 0, rz = 0) => { vis(o, true); o.position.set(x, y, z); o.rotation.set(0, ry, rz); };
+  const KC2 = (x, y, z, ty = 1.5, fov = 44) => [[x, y, z], [x, y - 0.1, z - 0.9], [x, ty, 0], fov];
+  let RT = 0;
+  const FS = (k = 0.4) => { light(k); vis(KI, true); vis(SET, true); vis(FRG, true); vis(SNW, true); SNW.run(RT); put(KI, 0, 0, 0); };
+  const P = (i, x, y, z, t, a = {}, ry = 0, s = 0.85) => { const o = PG[i]; put(o, x, y, z, ry); o.scale.setScalar(s); o.anim(t + i * 0.37, a); };
+  const SH = [0, 1.4, 2.7, 3.9];
+  shot('P01', 0, 2.2, 'pen', [0, 5.3, 0], (lt, d, t) => { RT = t; FS(); vis(DOR, true); P(0, -0.8, SH[2] + 0.08, -0.2, t, { armL: 130, armR: 40, talk: 1, waddle: 1 }, 0.1); put(PJ, 1.4, SH[2] + 0.04, -0.7); put(BUT, 1.9, SH[3] + 0.02, -0.2); BUT.scale.setScalar(0.4); return []; }, KC2(0, 2.7, 11.0, 2.4, 46), [[0.1, 'whoosh', 0.3], [0.6, 'pop', 0.3]]);
+  shot('P02', 2.2, 4.3, 'igl', [0, 4.6, 0], (lt, d, t) => { RT = t; FS(); put(IGL, -0.6, SH[1] + 0.05, -0.1); IGL.scale.setScalar(1.0); IGL.build(Math.min(1, lt / 1.4)); P(0, 0.6, SH[1] + 0.05, 0.0, t, { armL: 90 + Math.sin(t * 8) * 20, armR: 90, talk: 1, waddle: 1 }, -0.4); for (let i = 0; i < 3; i++) { const c = vis(IGL, true); } return []; }, KC2(0, 1.9, 6.6, 1.6, 44), [[0.2, 'plop', 0.3], [0.8, 'plop', 0.3], [1.4, 'tock', 0.3]]);
+  shot('P03', 4.3, 6.4, 'rent', [0, 4.6, 0], (lt, d, t) => { RT = t; FS(); put(PJ, 0.9, SH[2] + 0.04, -0.4); PJ.scale.setScalar(1.2); P(0, -0.5, SH[2] + 0.08, 0.1, t, { armL: 150, armR: 150, talk: 1 }, 0.3); return []; }, KC2(0, 3.0, 6.4, 3.0, 44), [[0.2, 'coin', 0.35], [1.2, 'pop', 0.3]]);
+  shot('P04', 6.4, 8.2, 'fish', [0, 4.6, 0], (lt, d, t) => { RT = t; FS(); put(PJ, 0.4, SH[2] + 0.04, -0.4); PJ.scale.setScalar(1.5); put(ROD, -0.9, SH[2] + 1.4, 0.0, 0, 0); ROD.rotation.z = -0.2 + Math.sin(t * 3) * 0.05; P(0, -1.2, SH[2] + 0.08, 0.1, t, { armL: 110, armR: 110, talk: 0 }, -0.4); return []; }, KC2(0, 3.2, 6.2, 3.1, 44), [[0.4, 'bubbles', 0.35], [1.2, 'pop', 0.3]]);
+  shot('P05', 8.2, 10.0, 'sad', [0, 4.6, 0], (lt, d, t) => { RT = t; FS(); put(SAD, 0.45, SH[2] + 0.45, 0.4); SAD.scale.setScalar(1.3); P(0, -0.6, SH[2] + 0.08, 0.1, t, { armL: 130, armR: 150, tilt: 0.1, talk: 1 }, 0.4); return []; }, KC2(0, 3.1, 5.0, 3.3, 42), [[0.3, 'trombone', 0.4]]);
+  shot('P06', 10.0, 11.8, 'fifty', [0, 5.3, 0], (lt, d, t) => { RT = t; FS(0.35); for (let i = 1; i < 7; i++) P(i, -2.2 + i * 0.7 + (1 - Math.min(1, lt / 1.2)) * -1.5, SH[2] + 0.08, 0.2, t, { armL: 140, armR: 140, hop: 1, waddle: 1 }, 0, 0.8); P(0, 0.0, SH[1] + 0.08, 0.4, t, { armL: 100, armR: 100 }); return []; }, KC2(0, 2.8, 10.0, 2.4, 46), [[0.2, 'step', 0.3], [0.7, 'cheer', 0.35]]);
+  shot('P07', 11.8, 13.5, 'stage', [0, 4.6, 0], (lt, d, t) => { RT = t; FS(0.3); put(BUT, 0.0, SH[2] + 0.02, -0.1); BUT.scale.setScalar(1.3); P(0, 0.2, SH[2] + 0.55, 0.0, t, { armL: 160, armR: 100, talk: 1, waddle: 1 }, 0, 0.85); P(1, -1.0, SH[2] + 0.08, 0.5, t, { armL: 150, armR: 150, hop: 1 }, 0.2); P(2, 1.4, SH[2] + 0.08, 0.5, t, { armL: 150, armR: 150, hop: 1 }, -0.2); return []; }, KC2(0, 2.9, 6.8, 2.6, 44), [[0.3, 'cheer', 0.35]]);
+  shot('P08', 13.5, 15.3, 'conga', [0, 5.2, 0], (lt, d, t) => { RT = t; FS(0.3); for (let i = 0; i < 7; i++) P(i, -2.8 + ((lt * 1.6 + i * 0.55) % 5.8), SH[1] + 0.08, 0.2, t, { armL: 100, armR: 100, waddle: 1 }, Math.PI / 2 * 0.5, 0.75); return []; }, KC2(0, 2.0, 9.0, 1.8, 46), [[0.2, 'step', 0.3], [0.8, 'step', 0.3]]);
+  shot('P09', 15.3, 17.1, 'left', [0, 4.4, 0], (lt, d, t) => { RT = t; FS(0.3); P(2, -0.9 + lt * 1.0, SH[1] + 0.35, 0.3, t, { armL: 100, armR: 100, waddle: 1 }, 0.5, 0.9); P(4, 0.3 + lt * 0.5, SH[1] + 0.08, 0.5, t, { armL: 120, armR: 120, waddle: 1 }, 0.5); return []; }, KC2(0, 1.7, 5.4, 1.5, 44), [[0.3, 'crunch', 0.4], [1.0, 'boing', 0.3]]);
+  shot('P10', 17.1, 18.8, 'milk', [0, 4.6, 0], (lt, d, t) => { RT = t; FS(0.3); put(SLD, 0.6, SH[2] + 0.9, 0.5, 0, 0); SLD.rotation.x = 0.5; const u = Math.min(1, lt / 1.3); P(1, -0.3 + u * 1.2, SH[3] - u * 1.0 + 0.2, 0.5, t, { armL: 160, armR: 160 }, 0, 0.8); return []; }, KC2(0, 3.0, 6.4, 3.0, 44), [[0.2, 'whoosh', 0.3], [1.1, 'plop', 0.35]]);
+  shot('P11', 18.8, 20.4, 'disco', [0, 4.6, 0], (lt, d, t) => { RT = t; FS(0.2); put(DSC, 0.0, SH[2] + 1.0, 0.2); DSC.spin(t); P(0, -0.8, SH[1] + 0.08, 0.3, t, { armL: 160, armR: 40, hop: 1 }, 0.3); P(3, 0.8, SH[1] + 0.08, 0.3, t, { armL: 40, armR: 160, hop: 1 }, -0.3); P(5, 0.0, SH[1] + 0.08, 0.6, t, { armL: 130, armR: 130, hop: 1 }); return []; }, KC2(0, 2.6, 6.2, 2.5, 44), [[0.3, 'cheer', 0.3]]);
+  shot('P12', 20.4, 22.5, 'mid', [0, 5.2, 0], (lt, d, t) => { RT = t; FS(0.3); vis(DOR, true); DOR.position.set(2.9, 0, 0.6); DOR.rotation.y = -1.2; idle(you, -2.1, 0.4, 1.4, t, 1, { mood: 'tired', armL: [60, 0], armR: [10, 0] }); P(0, 0.0, SH[2] + 0.08, 0.2, t, { armL: 60, armR: 60 }); P(1, -1.0, SH[2] + 0.08, 0.2, t, { armL: 60, armR: 60 }); return [you]; }, KC2(-0.4, 2.8, 12.0, 2.3, 48), [[0.3, 'creak', 0.4], [1.3, 'heartbeat', 0.3]]);
+  shot('P13', 22.5, 23.7, 'closed', [0, 4.2, 0], (lt, d, t) => { RT = t; FS(0.3); put(CLS, 0.5, SH[2] + 0.05, 0.6, 0.1); CLS.scale.setScalar(1.3); P(0, -0.5, SH[2] + 0.08, 0.2, t, { armL: 120, armR: 120, talk: 1, tilt: 0.1 }, 0.2, 1.0); return []; }, KC2(0, 3.2, 5.0, 3.2, 42), [[0.2, 'bruh_clip', 0.5]]);
+  shot('P14', 23.7, 24.7, 'room', [0, 4.2, 0], (lt, d, t) => { RT = t; FS(0.3); P(0, -0.4, SH[2] + 0.08, 0.3, t, { armL: 170, armR: 40, hop: 1 }, 0.3, 1.0); P(5, 0.6, SH[2] + 0.08, 0.3, t, { armL: 40, armR: 170, hop: 1 }, -0.3, 0.9); return []; }, KC2(0, 3.1, 5.2, 3.1, 42), [[0.2, 'cheer', 0.3]]);
+  shot('P15', 24.7, 26.5, 'bill', [0, 4.2, 0], (lt, d, t) => { RT = t; FS(0.3); put(BIL, 0, 3.0, 0.8, 0); BIL.scale.setScalar(1.7); return []; }, [[0, 3.0, 5.2], [0, 3.0, 4.4], [0, 3.0, 0], 42], [[0.3, 'coin', 0.4], [1.0, 'cheer', 0.3]]);
+  shot('P16', 26.5, 29.3, 'butter', [0, 5.2, 0], (lt, d, t) => { RT = t; FS(0.35); vis(DOR, true); DOR.position.set(2.9, 0, 0.6); DOR.rotation.y = -1.2; idle(you, -2.1, 0.4, 1.4, t, 1, { mood: 'worried', armL: [140, 0], armR: [60, 0] }); put(BUT, 0.2, SH[2] + 0.02, -0.2); BUT.scale.setScalar(1.0); P(0, 0.2, SH[2] + 0.55, -0.1, t, { armL: 140, armR: 100 }); P(2, -0.6, SH[2] + 0.08, 0.3, t, { armL: 30, armR: 30 }); P(3, 1.0, SH[2] + 0.08, 0.3, t, { armL: 30, armR: 30 }); return [you]; }, KC2(-0.4, 2.8, 12.0, 2.3, 48), [[0.4, 'bruh', 0.35], [1.9, 'badumtss', 0.5]]);
+
+  S.sort((a, b) => a.at - b.at);
+  return { shots: S, cues: CUES };
+}
