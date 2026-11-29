@@ -1,0 +1,22 @@
+{
+ "title": "My Own Number Called Me at 2 AM #shorts",
+ "voice": "am_fenrir", "speed": 1.12, "lead": 0.25, "outro": 0.5, "gap": 0.2, "music": "bounce",
+ "lines": [
+  {"text": "At exactly 2 AM, I got a call from my own number."},
+  {"text": "I answered, and heard my own voice whisper:"},
+  {"text": "Whatever you do, don't open your bedroom door.", "speed": 0.82},
+  {"text": "I laughed. Bro, who is this?"},
+  {"text": "Then someone knocked. Three times."},
+  {"text": "I looked through the peephole. It was me. Standing outside."},
+  {"text": "I screamed and called the police."},
+  {"text": "But my phone got a message: I'm sorry. I couldn't save you."},
+  {"text": "Then the person outside started crying."},
+  {"text": "Please open the door. I'm your future self.", "speed": 0.85},
+  {"text": "I slowly reached for the handle."},
+  {"text": "Suddenly, my phone rang again. It was the police."},
+  {"text": "Sir, we checked your apartment. You're the only person inside.", "voice": "am_michael", "speed": 1.0},
+  {"text": "I turned around, and saw someone standing behind me."},
+  {"text": "It was me. But this time, he was smiling."}
+ ],
+ "sources": ["Original fictional story supplied by the channel owner"]
+}
