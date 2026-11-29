@@ -1,0 +1,16 @@
+{
+ "title": "Your Uber Driver Is a Sloth #shorts",
+ "voice": "am_fenrir", "speed": 1.12, "lead": 0.25, "outro": 0.5, "gap": 0.2, "music": "bounce",
+ "lines": [
+  {"text": "You ordered an Uber, and your driver is a sloth."},
+  {"text": "The app said he was four minutes away. That was three days ago."},
+  {"text": "A real sloth travels about forty one yards a day."},
+  {"text": "Your airport is thirty miles away. That's a three and a half year trip."},
+  {"text": "He asks, Want some music? Then he falls asleep before you answer."},
+  {"text": "A turtle passes you. Then a snail. Then a very old man with a walker."},
+  {"text": "Halfway there, he says, I have to go. Sloths really do climb down about once a week for that."},
+  {"text": "You give him five stars. He sees it next Tuesday."},
+  {"text": "Your driver is a sloth."}
+ ],
+ "sources": ["WWF: sloths travel an average of 41 yards a day, descend roughly once a week to relieve themselves, sleep 8-10 hours (worldwildlife.org/resources/facts/why-are-sloths-slow-and-6-other-sloth-facts)", "Math: 30 miles = 52,800 yards / 41 = ~1,288 days = ~3.5 years", "Scenario is an original fictional what-if"]
+}
