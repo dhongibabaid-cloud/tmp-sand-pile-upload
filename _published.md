@@ -38,3 +38,4 @@
 2026-11-29 | topic: user-supplied story - own number called at 2 AM / future self (horror twist) | style: Tall Tale+ story, detail pass #4 | title: My Own Number Called Me at 2 AM #shorts | youtube: wNEuGQg5Wdg | instagram: DgUxTbbJsXo | status: published
 2026-11-29 | topic: what if your Uber driver was a sloth (goofy what-if, detail pass #5) | style: Tall Tale+ | title: Your Uber Driver Is a Sloth #shorts | youtube: tHfWR5Vq6mY | instagram: DgVcS6WT_bk | status: published
 2026-11-30 | topic: what if your roommate was a flamingo (goofy what-if, detail pass #6) | style: Tall Tale+ | title: Your Roommate Is a Flamingo #shorts | youtube: pCixTjmGHaM | instagram: DgWysWzqlo4 | status: published
+2026-11-30 | topic: what if you could talk to your cat for a day (goofy what-if, detail pass #7) | style: Tall Tale+ | title: What If You Could Talk To Your Cat #shorts | youtube: pending | instagram: pending | status: in-progress
