@@ -1,0 +1,16 @@
+{
+ "title": "What If You Could Talk To Your Cat #shorts",
+ "voice": "am_fenrir", "speed": 1.12, "lead": 0.25, "outro": 0.5, "gap": 0.2, "music": "bounce",
+ "lines": [
+  {"text": "You wake up, and you can suddenly talk to your cat. For one day."},
+  {"text": "First question: why do you meow at three in the morning?"},
+  {"text": "Because you were asleep, and I was not. Obviously.", "voice": "am_michael", "speed": 1.0},
+  {"text": "Cats sleep twelve to sixteen hours a day, so he has big plans for the rest."},
+  {"text": "I only meow at humans. Cats don't meow at each other. That's all for you.", "voice": "am_michael", "speed": 1.0},
+  {"text": "You ask, why do you knock my stuff off the table? He stares at you, and pushes your phone off."},
+  {"text": "You ask, do you love me? He says, you are my staff.", "voice": "am_michael", "speed": 1.0},
+  {"text": "Then he says, I love you. But please stop singing in the shower.", "voice": "am_michael", "speed": 1.0},
+  {"text": "By midnight he stops talking, and goes back to staring at the wall."}
+ ],
+ "sources": ["PetMD: cats typically sleep 12-16 hours a day (petmd.com/cat/behavior/evr_ct_why_do_cats_sleep_so_much)", "Purina: domesticated cats meow at humans to communicate their needs; cats that don't live with people mainly use scent, expressions, body language and touch (purina.ca/articles/cat/facts/10-fascinating-facts-about-cats)", "Dialogue and scenario are an original fictional what-if"]
+}
