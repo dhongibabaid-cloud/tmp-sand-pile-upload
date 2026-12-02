@@ -39,4 +39,4 @@
 2026-11-29 | topic: what if your Uber driver was a sloth (goofy what-if, detail pass #5) | style: Tall Tale+ | title: Your Uber Driver Is a Sloth #shorts | youtube: tHfWR5Vq6mY | instagram: DgVcS6WT_bk | status: published
 2026-11-30 | topic: what if your roommate was a flamingo (goofy what-if, detail pass #6) | style: Tall Tale+ | title: Your Roommate Is a Flamingo #shorts | youtube: pCixTjmGHaM | instagram: DgWysWzqlo4 | status: published
 2026-11-30 | topic: what if you could talk to your cat for a day (goofy what-if, detail pass #7) | style: Tall Tale+ | title: What If You Could Talk To Your Cat #shorts | youtube: Rv-kmbaqPJY | instagram: DgZL5uwCXtu | status: published
-2026-12-02 | topic: CIA Acoustic Kitty (1960s, true history) | style: Tall Tale+ , detail pass #8 | title: The CIA Made a Cat Spy #shorts | youtube: pending | instagram: pending | status: in-progress
+2026-12-02 | topic: CIA Acoustic Kitty (1960s, true history) | style: Tall Tale+ , detail pass #8 | title: The CIA Made a Cat Spy #shorts | youtube: ltEFp9-6CSs | instagram: Dgb1p9kBank | status: published
