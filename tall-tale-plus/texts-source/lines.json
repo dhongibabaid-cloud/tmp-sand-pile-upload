@@ -1,0 +1,439 @@
+{
+ "duration": 330.673,
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Two in the morning. My phone buzzed with a message from a number I didn't know.",
+   "start": 0.6,
+   "end": 4.678
+  },
+  {
+   "i": 1,
+   "text": "Do not fall in love with the girl you meet tomorrow.",
+   "start": 5.178,
+   "end": 8.762
+  },
+  {
+   "i": 2,
+   "text": "I laughed. I hadn't met any girl. My love life had been a desert for two years.",
+   "start": 9.662,
+   "end": 13.788
+  },
+  {
+   "i": 3,
+   "text": "But then came a second message.",
+   "start": 14.088,
+   "end": 15.652
+  },
+  {
+   "i": 4,
+   "text": "Her name is Aisha. And she is not what she seems.",
+   "start": 16.152,
+   "end": 19.942
+  },
+  {
+   "i": 5,
+   "text": "So I did what any sensible person would do. I turned off my phone, and stared at the ceiling until sunrise.",
+   "start": 20.942,
+   "end": 26.971
+  },
+  {
+   "i": 6,
+   "text": "The next day I was late for class, my hair was a disaster, and I was carrying a coffee I could not afford.",
+   "start": 27.671,
+   "end": 33.467
+  },
+  {
+   "i": 7,
+   "text": "And that is when I walked straight into her.",
+   "start": 33.767,
+   "end": 35.355
+  },
+  {
+   "i": 8,
+   "text": "Sorry! I'm so sorry! Is that coffee on your white shirt?",
+   "start": 35.755,
+   "end": 38.506
+  },
+  {
+   "i": 9,
+   "text": "It's fine. White was boring anyway. I'm Aisha.",
+   "start": 38.806,
+   "end": 41.342
+  },
+  {
+   "i": 10,
+   "text": "Aisha. The name from the message. My heart did two things at once. It skipped a beat, and it ran for the exit.",
+   "start": 41.842,
+   "end": 47.965
+  },
+  {
+   "i": 11,
+   "text": "But she smiled. And just like that, the warning felt like a stupid prank.",
+   "start": 48.365,
+   "end": 52.215
+  },
+  {
+   "i": 12,
+   "text": "We talked for hours. About terrible movies, worse tea, and how neither of us was any good at being an adult.",
+   "start": 52.815,
+   "end": 58.534
+  },
+  {
+   "i": 13,
+   "text": "You know, you're easy to talk to. It feels like I've known you forever.",
+   "start": 58.834,
+   "end": 62.426
+  },
+  {
+   "i": 14,
+   "text": "Weeks went by. Coffee on the steps, sunsets on the rooftop, long walks that never had a destination.",
+   "start": 62.926,
+   "end": 68.998
+  },
+  {
+   "i": 15,
+   "text": "I fell for her. Completely. And I forgot all about that message.",
+   "start": 69.398,
+   "end": 73.101
+  },
+  {
+   "i": 16,
+   "text": "Until one night, my phone buzzed again.",
+   "start": 74.001,
+   "end": 75.943
+  },
+  {
+   "i": 17,
+   "text": "Ask Aisha about October seventeenth.",
+   "start": 76.443,
+   "end": 79.904
+  },
+  {
+   "i": 18,
+   "text": "October seventeenth. That date meant nothing to me. Which was strange, because I couldn't remember a single thing about that whole month.",
+   "start": 80.804,
+   "end": 88.686
+  },
+  {
+   "i": 19,
+   "text": "The next evening, I asked her, as casually as I could.",
+   "start": 89.286,
+   "end": 92.265
+  },
+  {
+   "i": 20,
+   "text": "Aisha, what happened on October seventeenth?",
+   "start": 92.665,
+   "end": 94.953
+  },
+  {
+   "i": 21,
+   "text": "Her smile vanished, like someone had switched off a light.",
+   "start": 95.753,
+   "end": 98.592
+  },
+  {
+   "i": 22,
+   "text": "Where did you hear that?",
+   "start": 99.092,
+   "end": 100.454
+  },
+  {
+   "i": 23,
+   "text": "Nowhere. Just a date.",
+   "start": 100.954,
+   "end": 102.134
+  },
+  {
+   "i": 24,
+   "text": "She didn't answer. She grabbed her bag and walked away, fast.",
+   "start": 102.834,
+   "end": 105.878
+  },
+  {
+   "i": 25,
+   "text": "I followed her. I know. Terrible idea. But I had to know.",
+   "start": 106.278,
+   "end": 109.179
+  },
+  {
+   "i": 26,
+   "text": "She took two buses, crossed a bridge, and stopped in front of an old hospital. The kind of building that looks abandoned even when it isn't.",
+   "start": 109.679,
+   "end": 117.411
+  },
+  {
+   "i": 27,
+   "text": "The paint was peeling, half the lights were dead, and somewhere in the dark a trolley wheel was squeaking.",
+   "start": 117.911,
+   "end": 123.55
+  },
+  {
+   "i": 28,
+   "text": "She walked down the corridor like she had done it a hundred times. My heartbeat was louder than my footsteps.",
+   "start": 124.05,
+   "end": 130.537
+  },
+  {
+   "i": 29,
+   "text": "She stopped at room three oh seven, and opened the door.",
+   "start": 131.037,
+   "end": 133.948
+  },
+  {
+   "i": 30,
+   "text": "I looked through the gap. And my blood turned to ice.",
+   "start": 134.748,
+   "end": 137.326
+  },
+  {
+   "i": 31,
+   "text": "On the bed, wired to a dozen machines, lay a boy. Pale. Perfectly still. Messy black hair.",
+   "start": 138.226,
+   "end": 144.365
+  },
+  {
+   "i": 32,
+   "text": "It was me.",
+   "start": 145.265,
+   "end": 146.065
+  },
+  {
+   "i": 33,
+   "text": "I'm so sorry. I never wanted you to find out like this.",
+   "start": 147.365,
+   "end": 150.419
+  },
+  {
+   "i": 34,
+   "text": "What is this? What is happening?",
+   "start": 150.919,
+   "end": 152.299
+  },
+  {
+   "i": 35,
+   "text": "Three months ago, on October seventeenth, you were in an accident. You have been in a coma ever since.",
+   "start": 152.699,
+   "end": 158.139
+  },
+  {
+   "i": 36,
+   "text": "I looked down at my hands. They were shaking. Or maybe I didn't have hands at all.",
+   "start": 158.739,
+   "end": 163.11
+  },
+  {
+   "i": 37,
+   "text": "That's impossible! I go to class. I eat. I laughed with you yesterday!",
+   "start": 163.61,
+   "end": 167.084
+  },
+  {
+   "i": 38,
+   "text": "Because this is your mind. Your dream. And I am the only person it ever let in.",
+   "start": 167.484,
+   "end": 172.152
+  },
+  {
+   "i": 39,
+   "text": "I've come here every single day. I read to you. I talked to you. And somehow, you heard me.",
+   "start": 172.652,
+   "end": 177.156
+  },
+  {
+   "i": 40,
+   "text": "Then my phone rang. The name on the screen said Rahul. My best friend.",
+   "start": 177.956,
+   "end": 181.86
+  },
+  {
+   "i": 41,
+   "text": "I answered. Because that is what dreams let you do.",
+   "start": 182.26,
+   "end": 184.8
+  },
+  {
+   "i": 42,
+   "text": "Hey, bro. It's me. I need to tell you something. I can't carry this anymore.",
+   "start": 185.3,
+   "end": 190.143
+  },
+  {
+   "i": 43,
+   "text": "That night. October seventeenth. It was me. I was driving. I had been drinking. I lost control, and I hit you.",
+   "start": 190.743,
+   "end": 198.176
+  },
+  {
+   "i": 44,
+   "text": "I told everyone you ran into the road. I'm so sorry. I'm so, so sorry.",
+   "start": 198.776,
+   "end": 204.172
+  },
+  {
+   "i": 45,
+   "text": "I couldn't breathe. My best friend. The one who swore he would always be there.",
+   "start": 204.772,
+   "end": 208.915
+  },
+  {
+   "i": 46,
+   "text": "Please wake up. I'll tell the police everything. Just wake up.",
+   "start": 209.415,
+   "end": 213.239
+  },
+  {
+   "i": 47,
+   "text": "I looked at Aisha. She was crying and smiling at the same time.",
+   "start": 213.939,
+   "end": 217.284
+  },
+  {
+   "i": 48,
+   "text": "Then wake up. Go back. I'll be waiting.",
+   "start": 217.784,
+   "end": 219.915
+  },
+  {
+   "i": 49,
+   "text": "And then the world began to crack, like glass. The walls, the lights, her face. Everything split into white.",
+   "start": 220.715,
+   "end": 226.752
+  },
+  {
+   "i": 50,
+   "text": "I heard a beep. Then another. Slow. Steady. Real.",
+   "start": 227.352,
+   "end": 229.902
+  },
+  {
+   "i": 51,
+   "text": "I opened my eyes. A white ceiling. Ugly, real, hospital white.",
+   "start": 230.502,
+   "end": 234.657
+  },
+  {
+   "i": 52,
+   "text": "My boy! He's awake! Doctor! Somebody call the doctor!",
+   "start": 235.257,
+   "end": 238.437
+  },
+  {
+   "i": 53,
+   "text": "My mother was holding my hand so tightly I thought it would break. She was laughing and crying at once.",
+   "start": 238.937,
+   "end": 244.964
+  },
+  {
+   "i": 54,
+   "text": "Days passed. I learned to walk again. Rahul came, shaking, and told the police the truth. Forgiveness is a long road. But we started walking it.",
+   "start": 245.464,
+   "end": 253.916
+  },
+  {
+   "i": 55,
+   "text": "And one evening, I asked my mother the question that had been burning inside me.",
+   "start": 254.416,
+   "end": 258.727
+  },
+  {
+   "i": 56,
+   "text": "Mom, the girl who visited me every day. Aisha. Where is she?",
+   "start": 259.227,
+   "end": 262.591
+  },
+  {
+   "i": 57,
+   "text": "Aisha? Who is Aisha? Beta, nobody visited you, except me and Rahul.",
+   "start": 263.191,
+   "end": 267.588
+  },
+  {
+   "i": 58,
+   "text": "The room went quiet. The monitor kept beeping. But I felt the floor disappear.",
+   "start": 268.388,
+   "end": 273.04
+  },
+  {
+   "i": 59,
+   "text": "I checked the visitor log. I asked the nurses. Nobody had ever heard of her.",
+   "start": 273.54,
+   "end": 277.88
+  },
+  {
+   "i": 60,
+   "text": "One week later, I was packing to go home, when my phone buzzed. An unknown number.",
+   "start": 278.68,
+   "end": 283.698
+  },
+  {
+   "i": 61,
+   "text": "I'm glad you woke up. Now find me.",
+   "start": 284.298,
+   "end": 287.215
+  },
+  {
+   "i": 62,
+   "text": "There was a photo attached. My hospital door. And a girl in white standing outside it, smiling.",
+   "start": 288.115,
+   "end": 294.099
+  },
+  {
+   "i": 63,
+   "text": "The date on the photo was tomorrow.",
+   "start": 294.699,
+   "end": 296.564
+  },
+  {
+   "i": 64,
+   "text": "I walked to the window. Slowly.",
+   "start": 297.764,
+   "end": 299.487
+  },
+  {
+   "i": 65,
+   "text": "And across the street, under a flickering streetlight, a girl in white was looking straight at me.",
+   "start": 300.087,
+   "end": 305.535
+  },
+  {
+   "i": 66,
+   "text": "She raised her hand. And waved.",
+   "start": 306.235,
+   "end": 308.09
+  },
+  {
+   "i": 67,
+   "text": "And that is when the terrible thought arrived.",
+   "start": 310.09,
+   "end": 312.156
+  },
+  {
+   "i": 68,
+   "text": "What if I never woke up? What if this, all of this, is just another dream?",
+   "start": 312.756,
+   "end": 317.036
+  },
+  {
+   "i": 69,
+   "text": "What if the girl texting me from tomorrow, is the real me, still lying in that bed?",
+   "start": 317.736,
+   "end": 322.702
+  },
+  {
+   "i": 70,
+   "text": "And if I am still dreaming,",
+   "start": 323.302,
+   "end": 324.675
+  },
+  {
+   "i": 71,
+   "text": "then who is she?",
+   "start": 325.575,
+   "end": 326.673
+  }
+ ]
+}

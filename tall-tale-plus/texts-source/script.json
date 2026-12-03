@@ -1,0 +1,498 @@
+{
+ "title": "The Girl Who Texted Me From Tomorrow",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "lead": 0.6,
+ "outro": 2.5,
+ "gap": 0.3,
+ "music": "map",
+ "musicMap": [
+  [
+   0,
+   "tension",
+   1.0
+  ],
+  [
+   34,
+   "bed",
+   1.0
+  ],
+  [
+   100,
+   "bed",
+   0.8
+  ],
+  [
+   112,
+   "tension",
+   1.0
+  ],
+  [
+   205,
+   "bed",
+   0.9
+  ],
+  [
+   222,
+   "tension",
+   1.0
+  ],
+  [
+   262,
+   "bed",
+   0.8
+  ],
+  [
+   300,
+   "tension",
+   1.1
+  ]
+ ],
+ "hi": [
+  "tomorrow",
+  "aisha",
+  "october",
+  "seventeenth",
+  "coma",
+  "rahul",
+  "dream",
+  "find",
+  "hospital",
+  "real",
+  "me"
+ ],
+ "lines": [
+  {
+   "text": "Two in the morning. My phone buzzed with a message from a number I didn't know.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.5
+  },
+  {
+   "text": "Do not fall in love with the girl you meet tomorrow.",
+   "voice": "bm_george",
+   "speed": 0.83,
+   "gap": 0.9
+  },
+  {
+   "text": "I laughed. I hadn't met any girl. My love life had been a desert for two years.",
+   "voice": "am_fenrir",
+   "speed": 1.1,
+   "gap": 0.3
+  },
+  {
+   "text": "But then came a second message.",
+   "voice": "am_fenrir",
+   "speed": 0.98,
+   "gap": 0.5
+  },
+  {
+   "text": "Her name is Aisha. And she is not what she seems.",
+   "voice": "bm_george",
+   "speed": 0.83,
+   "gap": 1.0
+  },
+  {
+   "text": "So I did what any sensible person would do. I turned off my phone, and stared at the ceiling until sunrise.",
+   "voice": "am_fenrir",
+   "speed": 1.1,
+   "gap": 0.7
+  },
+  {
+   "text": "The next day I was late for class, my hair was a disaster, and I was carrying a coffee I could not afford.",
+   "voice": "am_fenrir",
+   "speed": 1.12,
+   "gap": 0.3
+  },
+  {
+   "text": "And that is when I walked straight into her.",
+   "voice": "am_fenrir",
+   "speed": 1.1,
+   "gap": 0.4
+  },
+  {
+   "text": "Sorry! I'm so sorry! Is that coffee on your white shirt?",
+   "voice": "am_fenrir",
+   "speed": 1.15,
+   "gap": 0.3
+  },
+  {
+   "text": "It's fine. White was boring anyway. I'm Aisha.",
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "gap": 0.5
+  },
+  {
+   "text": "Aisha. The name from the message. My heart did two things at once. It skipped a beat, and it ran for the exit.",
+   "voice": "am_fenrir",
+   "speed": 1.08,
+   "gap": 0.4
+  },
+  {
+   "text": "But she smiled. And just like that, the warning felt like a stupid prank.",
+   "voice": "am_fenrir",
+   "speed": 1.05,
+   "gap": 0.6
+  },
+  {
+   "text": "We talked for hours. About terrible movies, worse tea, and how neither of us was any good at being an adult.",
+   "voice": "am_fenrir",
+   "speed": 1.1,
+   "gap": 0.3
+  },
+  {
+   "text": "You know, you're easy to talk to. It feels like I've known you forever.",
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "gap": 0.5
+  },
+  {
+   "text": "Weeks went by. Coffee on the steps, sunsets on the rooftop, long walks that never had a destination.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.4
+  },
+  {
+   "text": "I fell for her. Completely. And I forgot all about that message.",
+   "voice": "am_fenrir",
+   "speed": 0.98,
+   "gap": 0.9
+  },
+  {
+   "text": "Until one night, my phone buzzed again.",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "gap": 0.5
+  },
+  {
+   "text": "Ask Aisha about October seventeenth.",
+   "voice": "bm_george",
+   "speed": 0.81,
+   "gap": 0.9
+  },
+  {
+   "text": "October seventeenth. That date meant nothing to me. Which was strange, because I couldn't remember a single thing about that whole month.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.6
+  },
+  {
+   "text": "The next evening, I asked her, as casually as I could.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.4
+  },
+  {
+   "text": "Aisha, what happened on October seventeenth?",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.8
+  },
+  {
+   "text": "Her smile vanished, like someone had switched off a light.",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "gap": 0.5
+  },
+  {
+   "text": "Where did you hear that?",
+   "voice": "bf_emma",
+   "speed": 0.92,
+   "gap": 0.5
+  },
+  {
+   "text": "Nowhere. Just a date.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.7
+  },
+  {
+   "text": "She didn't answer. She grabbed her bag and walked away, fast.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.4
+  },
+  {
+   "text": "I followed her. I know. Terrible idea. But I had to know.",
+   "voice": "am_fenrir",
+   "speed": 1.08,
+   "gap": 0.5
+  },
+  {
+   "text": "She took two buses, crossed a bridge, and stopped in front of an old hospital. The kind of building that looks abandoned even when it isn't.",
+   "voice": "am_fenrir",
+   "speed": 0.98,
+   "gap": 0.5
+  },
+  {
+   "text": "The paint was peeling, half the lights were dead, and somewhere in the dark a trolley wheel was squeaking.",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "gap": 0.5
+  },
+  {
+   "text": "She walked down the corridor like she had done it a hundred times. My heartbeat was louder than my footsteps.",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "gap": 0.5
+  },
+  {
+   "text": "She stopped at room three oh seven, and opened the door.",
+   "voice": "am_fenrir",
+   "speed": 0.92,
+   "gap": 0.8
+  },
+  {
+   "text": "I looked through the gap. And my blood turned to ice.",
+   "voice": "am_fenrir",
+   "speed": 0.92,
+   "gap": 0.9
+  },
+  {
+   "text": "On the bed, wired to a dozen machines, lay a boy. Pale. Perfectly still. Messy black hair.",
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "gap": 0.9
+  },
+  {
+   "text": "It was me.",
+   "voice": "am_fenrir",
+   "speed": 0.85,
+   "gap": 1.3
+  },
+  {
+   "text": "I'm so sorry. I never wanted you to find out like this.",
+   "voice": "bf_emma",
+   "speed": 0.95,
+   "gap": 0.5
+  },
+  {
+   "text": "What is this? What is happening?",
+   "voice": "am_fenrir",
+   "speed": 1.05,
+   "gap": 0.4
+  },
+  {
+   "text": "Three months ago, on October seventeenth, you were in an accident. You have been in a coma ever since.",
+   "voice": "bf_emma",
+   "speed": 0.95,
+   "gap": 0.6
+  },
+  {
+   "text": "I looked down at my hands. They were shaking. Or maybe I didn't have hands at all.",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "gap": 0.5
+  },
+  {
+   "text": "That's impossible! I go to class. I eat. I laughed with you yesterday!",
+   "voice": "am_fenrir",
+   "speed": 1.12,
+   "gap": 0.4
+  },
+  {
+   "text": "Because this is your mind. Your dream. And I am the only person it ever let in.",
+   "voice": "bf_emma",
+   "speed": 0.95,
+   "gap": 0.5
+  },
+  {
+   "text": "I've come here every single day. I read to you. I talked to you. And somehow, you heard me.",
+   "voice": "bf_emma",
+   "speed": 0.95,
+   "gap": 0.8
+  },
+  {
+   "text": "Then my phone rang. The name on the screen said Rahul. My best friend.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.4
+  },
+  {
+   "text": "I answered. Because that is what dreams let you do.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.5
+  },
+  {
+   "text": "Hey, bro. It's me. I need to tell you something. I can't carry this anymore.",
+   "voice": "am_michael",
+   "speed": 0.95,
+   "gap": 0.6
+  },
+  {
+   "text": "That night. October seventeenth. It was me. I was driving. I had been drinking. I lost control, and I hit you.",
+   "voice": "am_michael",
+   "speed": 0.95,
+   "gap": 0.6
+  },
+  {
+   "text": "I told everyone you ran into the road. I'm so sorry. I'm so, so sorry.",
+   "voice": "am_michael",
+   "speed": 0.92,
+   "gap": 0.6
+  },
+  {
+   "text": "I couldn't breathe. My best friend. The one who swore he would always be there.",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "gap": 0.5
+  },
+  {
+   "text": "Please wake up. I'll tell the police everything. Just wake up.",
+   "voice": "am_michael",
+   "speed": 0.95,
+   "gap": 0.7
+  },
+  {
+   "text": "I looked at Aisha. She was crying and smiling at the same time.",
+   "voice": "am_fenrir",
+   "speed": 0.98,
+   "gap": 0.5
+  },
+  {
+   "text": "Then wake up. Go back. I'll be waiting.",
+   "voice": "bf_emma",
+   "speed": 0.92,
+   "gap": 0.8
+  },
+  {
+   "text": "And then the world began to crack, like glass. The walls, the lights, her face. Everything split into white.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.6
+  },
+  {
+   "text": "I heard a beep. Then another. Slow. Steady. Real.",
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "gap": 0.6
+  },
+  {
+   "text": "I opened my eyes. A white ceiling. Ugly, real, hospital white.",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "gap": 0.6
+  },
+  {
+   "text": "My boy! He's awake! Doctor! Somebody call the doctor!",
+   "voice": "af_heart",
+   "speed": 1.06,
+   "gap": 0.5
+  },
+  {
+   "text": "My mother was holding my hand so tightly I thought it would break. She was laughing and crying at once.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.5
+  },
+  {
+   "text": "Days passed. I learned to walk again. Rahul came, shaking, and told the police the truth. Forgiveness is a long road. But we started walking it.",
+   "voice": "am_fenrir",
+   "speed": 1.05,
+   "gap": 0.5
+  },
+  {
+   "text": "And one evening, I asked my mother the question that had been burning inside me.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.5
+  },
+  {
+   "text": "Mom, the girl who visited me every day. Aisha. Where is she?",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.6
+  },
+  {
+   "text": "Aisha? Who is Aisha? Beta, nobody visited you, except me and Rahul.",
+   "voice": "af_heart",
+   "speed": 0.96,
+   "gap": 0.8
+  },
+  {
+   "text": "The room went quiet. The monitor kept beeping. But I felt the floor disappear.",
+   "voice": "am_fenrir",
+   "speed": 0.93,
+   "gap": 0.5
+  },
+  {
+   "text": "I checked the visitor log. I asked the nurses. Nobody had ever heard of her.",
+   "voice": "am_fenrir",
+   "speed": 0.97,
+   "gap": 0.8
+  },
+  {
+   "text": "One week later, I was packing to go home, when my phone buzzed. An unknown number.",
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "gap": 0.6
+  },
+  {
+   "text": "I'm glad you woke up. Now find me.",
+   "voice": "bm_george",
+   "speed": 0.81,
+   "gap": 0.9
+  },
+  {
+   "text": "There was a photo attached. My hospital door. And a girl in white standing outside it, smiling.",
+   "voice": "am_fenrir",
+   "speed": 0.93,
+   "gap": 0.6
+  },
+  {
+   "text": "The date on the photo was tomorrow.",
+   "voice": "am_fenrir",
+   "speed": 0.88,
+   "gap": 1.2
+  },
+  {
+   "text": "I walked to the window. Slowly.",
+   "voice": "am_fenrir",
+   "speed": 0.88,
+   "gap": 0.6
+  },
+  {
+   "text": "And across the street, under a flickering streetlight, a girl in white was looking straight at me.",
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "gap": 0.7
+  },
+  {
+   "text": "She raised her hand. And waved.",
+   "voice": "am_fenrir",
+   "speed": 0.85,
+   "gap": 2.0
+  },
+  {
+   "text": "And that is when the terrible thought arrived.",
+   "voice": "am_fenrir",
+   "speed": 0.88,
+   "gap": 0.6
+  },
+  {
+   "text": "What if I never woke up? What if this, all of this, is just another dream?",
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "gap": 0.7
+  },
+  {
+   "text": "What if the girl texting me from tomorrow, is the real me, still lying in that bed?",
+   "voice": "am_fenrir",
+   "speed": 0.9,
+   "gap": 0.6
+  },
+  {
+   "text": "And if I am still dreaming,",
+   "voice": "am_fenrir",
+   "speed": 0.85,
+   "gap": 0.9
+  },
+  {
+   "text": "then who is she?",
+   "voice": "am_fenrir",
+   "speed": 0.82,
+   "gap": 1.5
+  }
+ ]
+}
