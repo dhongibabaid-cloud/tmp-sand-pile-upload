@@ -42,3 +42,4 @@
 2026-12-02 | topic: CIA Acoustic Kitty (1960s, true history) | style: Tall Tale+ , detail pass #8 | title: The CIA Made a Cat Spy #shorts | youtube: ltEFp9-6CSs | instagram: Dgb1p9kBank | status: published
 2026-12-02 | topic: Sealand micronation (Roy Bates, 1967, true history) | style: Tall Tale+ , detail pass #9 | title: The Man Who Made a Country at Sea #shorts | youtube: VRuuQwVfgI4 | instagram: DgcYAZlvaFn | status: published
 2026-12-03 | topic: user-supplied LONG-FORM story - The Girl Who Texted Me From Tomorrow (5.5 min, 16:9) | style: Tall Tale+ landscape | title: The Girl Who Texted Me From Tomorrow | youtube: N8jftPHl5Ik | instagram: not posted (kept for cutting into Shorts/Reels) | file: 'The Girl Who Texted Me From Tomorrow.mp4' KEPT IN REPO on purpose (user: do not delete) | status: published
+2026-12-04 | topic: 10 vertical parts (~32 s) cut from the long-form Texts From Tomorrow video | style: Tall Tale+ | status: in-progress (parts uploading)
