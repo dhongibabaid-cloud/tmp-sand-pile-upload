@@ -48,3 +48,4 @@
 2026-12-11 | topic: Emperor Norton, bankrupt man who declared himself Emperor of the US (1859) | style: Tall Tale+ | title: The Bankrupt Man Who Declared Himself Emperor #shorts | youtube Av77Qsqax_k | instagram Dg1TSYFMhJp | published
 2026-12-12 | topic: Mary Toft, woman who "gave birth" to rabbits and fooled royal surgeons (England, 1726) | style: Tall Tale+ (37 s, 21 shots, am_fenrir) | title: The Woman Who "Gave Birth" to Rabbits #shorts | youtube 1ME7PmCigxo | instagram Dg3GSN_xKnO | published
 2026-12-13 | topic: War of Jenkins Ear (Britain vs Spain 1731-1748, Cartagena 1741) | style: Tall Tale+ (38 s, 21 shots, am_fenrir) | title: The War Fought Over One Ear #shorts | youtube 5AC-XWAg3LU | instagram Dg5eMYBhex1 | published
+2026-12-13 | topic: Operation Cat Drop (RAF parachutes cats into Borneo, 1960) | style: Tall Tale+ | title: The Day Cats Fell From the Sky #shorts | status: in-progress (script done; project /root/faceless-shorts/cats)
